@@ -3,7 +3,7 @@ import { createServer } from 'node:http';
 import { readFileSync, statSync } from 'node:fs';
 import { resolve, extname, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.jpg': 'image/jpeg', '.png': 'image/png', '.js': 'text/javascript; charset=utf-8' };
+const types = { '.mjs': 'text/javascript; charset=utf-8', '.geojson': 'application/geo+json', '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.jpg': 'image/jpeg', '.png': 'image/png', '.js': 'text/javascript; charset=utf-8' };
 export function createApp({ directory = resolve('dist'), editing = false, correctionsFile, artifactsFile } = {}) {
   const root = resolve(directory);
   const editor=editing?localEditor({directory,correctionsFile,artifactsFile}):null;
@@ -19,13 +19,16 @@ export function createApp({ directory = resolve('dist'), editing = false, correc
     let path;
     try { path = decodeURIComponent(new URL(req.url,'http://localhost').pathname); } catch { res.writeHead(400);res.end('Invalid URL.');return; }
     if (path === '/workspace' || path.startsWith('/workspace/')) { res.writeHead(302,{Location:'/'});res.end();return; }
-    if (['/search','/explore','/search.html','/explore.html'].includes(path)) {
+    if (['/search','/explore','/atlas','/search.html','/explore.html'].includes(path)) {
       const query = new URL(req.url, 'http://localhost').search;
       res.writeHead(302, { Location: path.replace(/\.html$/, '') + '/' + query });
       res.end();
       return;
     }
-    if (['/','/search/','/explore/'].includes(path)) path += 'index.html';
+    if (['/','/search/','/explore/','/atlas/'].includes(path)) path += 'index.html';
+    if (path.startsWith('/atlas/')) {
+      res.setHeader('Content-Security-Policy', "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; worker-src 'self' blob:; connect-src 'self' https://basemap.nationalmap.gov https://wms.gebco.net https://gis.charttools.noaa.gov; object-src 'none'; base-uri 'none'");
+    }
     const file = resolve(root, '.' + path);
     if (!file.startsWith(root + sep) || !types[extname(file)]) { res.writeHead(404);res.end('Not found.');return; }
     try {

@@ -1,0 +1,73 @@
+/* The atlas uses the same paper, typography and controls as the logbook. */
+:root{
+  --ink:var(--journal-ink);--muted:var(--journal-muted);
+  --line:var(--journal-rule);--accent:var(--journal-link);
+  --selection:#e3ebdf;--map-water:#173541;
+}
+button,select,input{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--journal-kicker);outline-offset:3px}
+a{color:var(--accent)}
+.shell{max-width:1440px;margin:auto;padding:0 clamp(16px,3vw,32px) 36px;font-family:system-ui,sans-serif}
+.shell main{width:auto;padding:0}
+.atlas-nav{padding:16px 0;border-bottom:1px solid var(--line);font-size:.83rem}
+.atlas-nav a{text-underline-offset:.16em}
+.intro{display:flex;justify-content:space-between;align-items:end;gap:24px;padding:30px 0 25px}
+.eyebrow{margin:0;color:var(--journal-kicker);font-size:.68rem;font-weight:750;letter-spacing:.16em;text-transform:uppercase}
+h1,h2{font-family:Georgia,serif;font-weight:400;text-transform:none;color:var(--ink);letter-spacing:normal}
+h1{font-size:clamp(42px,7vw,70px);line-height:1.05;margin:5px 0 9px;letter-spacing:-.035em}
+.deck{margin:0;color:var(--muted);font-size:.95rem}
+.regions{display:flex;gap:8px;flex-shrink:0}
+.regions button{background:var(--journal-surface);border:1px solid var(--line);border-radius:4px;min-width:125px;text-align:left;padding:10px 13px;font-family:Georgia,serif;font-size:1.15rem}
+.regions button span{display:block;margin-bottom:4px;font:650 .58rem system-ui,sans-serif;letter-spacing:.11em;color:var(--muted)}
+.regions button[aria-pressed=true]{border-color:var(--accent);background:var(--selection)}
+.layout{display:grid;grid-template-columns:minmax(242px,300px) minmax(0,1fr);gap:14px;align-items:stretch}
+.register,.chart{background:var(--journal-surface);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.register{display:flex;flex-direction:column;min-height:0;height:clamp(530px,65vh,810px)}
+.register-header{padding:17px 16px 12px;border-bottom:1px solid var(--line)}
+.register h2{font-size:1.55rem;margin:0 0 3px}
+.register-header p{font-size:.76rem;color:var(--muted);margin:0 0 13px}
+.search{display:flex;align-items:center;gap:7px;background:var(--journal-paper);border:1px solid var(--line);border-radius:6px;padding:0 9px}
+.search span{font-size:1.25rem;color:var(--accent)}
+.search input{border:0;background:none;width:100%;min-width:0;padding:8px 0;font-size:.84rem}
+.filters{display:flex;gap:6px;margin-top:8px}
+.filters select{width:50%;min-width:0;background:var(--journal-surface);border:1px solid var(--line);border-radius:5px;padding:6px 3px;font-size:.74rem}
+.places{list-style:none;margin:0;padding:0;overflow:auto}
+.places li+li{border-top:1px solid var(--line)}
+.places button{display:grid;grid-template-columns:12px 1fr 9px;gap:10px;align-items:center;background:none;border:0;width:100%;padding:10px 16px;text-align:left;font-size:.88rem}
+.places button:hover,.places button[aria-pressed=true]{background:var(--selection)}
+.places small{display:block;font-size:.68rem;color:var(--muted);margin-top:2px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;border:2px solid var(--accent);flex:none}
+.dot.documented{background:var(--accent)}
+.dot.estimated{border-color:var(--journal-kicker)}
+.dot.area{border:1px dashed var(--muted)}
+.chevron,.empty{color:var(--muted)}
+.empty{padding:0 16px}
+.chart{display:grid;grid-template-rows:auto 1fr auto;min-width:0}
+.chart-toolbar,.legend{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px}
+.view-buttons{display:flex;flex-wrap:wrap;gap:3px}
+.view-buttons button{background:none;border:1px solid transparent;border-radius:5px;color:var(--muted);padding:6px 9px;font-size:.79rem}
+.view-buttons button[aria-pressed=true]{background:var(--selection);border-color:var(--journal-control);color:var(--ink)}
+.view-buttons button:hover{background:var(--selection);color:var(--ink)}
+.chart-note{font-size:.63rem;letter-spacing:.12em;color:var(--muted);white-space:nowrap}
+.map-frame{position:relative;min-height:360px;background:var(--map-water)}
+.map{position:absolute;inset:0}
+.pin{appearance:none;border:2px solid #94ebe1;background:#94ebe1;width:12px;height:12px;border-radius:100%;padding:0;box-shadow:0 0 0 2px #12282dc9}
+.pin.estimated{border-color:#ffd08d;background:#263738}
+.pin.area{border:1px dashed #e2e8ed;background:#1c3540ba}
+.pin.active{z-index:1;box-shadow:0 0 0 5px #baf3e656}
+.pin:hover,.pin:focus-visible{z-index:2}
+.pin-label{position:absolute;left:15px;top:-6px;color:#effbf7;text-shadow:0 1px 4px #07171c,0 0 4px #07171c;background:#11262bd9;border-radius:3px;padding:2px 6px;font-size:.68rem;white-space:nowrap;pointer-events:none}
+.legend{justify-content:flex-start;flex-wrap:wrap;font-size:.69rem;color:var(--muted);min-height:38px}
+.legend span,.status{display:flex;align-items:center;gap:6px}
+.legend-note{margin-left:auto}
+.details{position:absolute;z-index:4;top:12px;right:12px;width:min(345px,calc(100% - 24px));max-height:calc(100% - 62px);overflow:auto;background:var(--journal-surface);border:1px solid var(--journal-control);border-radius:9px;padding:15px;box-shadow:0 7px 32px #263c3429;font-size:.85rem;line-height:1.47}
+.details h2{margin:3px 22px 6px 0;font-size:1.55rem;line-height:1.1}
+.details p{margin:8px 0}
+.status{color:var(--accent);flex-wrap:wrap}
+.coords{color:var(--muted);font-variant-numeric:tabular-nums}
+.close{position:absolute;right:9px;top:7px;border:0;background:none;color:var(--muted);font-size:1.5rem}
+.detail-links{display:flex;flex-wrap:wrap;gap:6px 12px}
+.detail-links button{color:var(--accent);background:var(--selection);border:1px solid var(--journal-control);border-radius:5px;padding:4px 6px}
+.map-message{position:absolute;bottom:34px;left:12px;margin:0;padding:5px 8px;background:var(--journal-surface);color:var(--ink);font-size:.73rem;border-radius:4px}
+@media(max-width:740px){.intro{align-items:start;flex-direction:column;gap:16px;padding:22px 0 17px}.layout{grid-template-columns:1fr}.chart{grid-row:1}.register{height:390px}.map-frame{min-height:400px}.chart-note{display:none}.legend-note{margin-left:0}}

@@ -24,6 +24,7 @@ export function addLogSearch(html) {
     .replace('  <nav class="page-tools"', `  <div class="log-search">
     <div id="log-search-root">${searchForm}</div>
     <a href="explore/">Browse the logbook index</a>
+    <a href="atlas/">Open the atlas</a>
   </div>
   <nav class="page-tools"`);
 }
