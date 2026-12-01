@@ -27,7 +27,7 @@ export function createApp({ directory = resolve('dist'), editing = false, correc
     }
     if (['/','/search/','/explore/','/atlas/'].includes(path)) path += 'index.html';
     if (path.startsWith('/atlas/')) {
-      res.setHeader('Content-Security-Policy', "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; worker-src 'self' blob:; connect-src 'self' https://basemap.nationalmap.gov https://wms.gebco.net https://gis.charttools.noaa.gov; object-src 'none'; base-uri 'none'");
+      res.setHeader('Content-Security-Policy', "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; worker-src 'self' blob:; connect-src 'self' https://basemap.nationalmap.gov https://gis.ngdc.noaa.gov https://gis.charttools.noaa.gov; object-src 'none'; base-uri 'none'");
     }
     const file = resolve(root, '.' + path);
     if (!file.startsWith(root + sep) || !types[extname(file)]) { res.writeHead(404);res.end('Not found.');return; }

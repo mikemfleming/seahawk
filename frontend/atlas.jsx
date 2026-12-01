@@ -18,9 +18,9 @@ const views = {
   Hybrid: imagery,
   Satellite: imagery,
   Bathymetry: {
-    tile: 'https://wms.gebco.net/mapserv?' + wms + '&LAYERS=GEBCO_LATEST',
-    credit: 'GEBCO Compilation Group · GEBCO Grid',
-    zoom: 10,
+    tile: 'https://gis.ngdc.noaa.gov/arcgis/rest/services/DEM_mosaics/DEM_global_mosaic_hillshade/ImageServer/exportImage?bbox={bbox-epsg-3857}&bboxSR=3857&imageSR=3857&size=512,512&format=png24&f=image',
+    credit: '<a href="https://www.ncei.noaa.gov/products/coastal-elevation-models">NOAA NCEI · DEM Global Mosaic</a>',
+    zoom: 16,
   },
   Nautical: {
     tile: 'https://gis.charttools.noaa.gov/arcgis/rest/services/MCS/NOAAChartDisplay/MapServer/exts/MaritimeChartService/WMSServer?' + wms + '&LAYERS=1,2,3,4,5,6,7',
@@ -168,7 +168,7 @@ function Atlas() {
   const [data, setData] = useState(null);
   const [error, setError] = useState(false);
   const [region, setRegion] = useState('texas');
-  const [view, setView] = useState('Bathymetry');
+  const [view, setView] = useState('Nautical');
   const [query, setQuery] = useState('');
   const [type, setType] = useState('');
   const [year, setYear] = useState('');
