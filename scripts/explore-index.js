@@ -23,8 +23,10 @@ export function addLogSearch(html) {
   return html.replace("form-action 'none'", "form-action 'self'")
     .replace('  <nav class="page-tools"', `  <div class="log-search">
     <div id="log-search-root">${searchForm}</div>
-    <a href="explore/">Browse the logbook index</a>
-    <a href="atlas/">Open the atlas</a>
+    <nav class="log-search-links" aria-label="Browse the logbook">
+      <a href="explore/">Browse the logbook index</a>
+      <a href="atlas/">Open the atlas</a>
+    </nav>
   </div>
   <nav class="page-tools"`);
 }

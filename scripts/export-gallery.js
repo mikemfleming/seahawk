@@ -60,7 +60,7 @@ const html=`<!doctype html>
 <body>
   <header>
     <div class="journal-banner">
-      <svg class="banner-art" viewBox="410 775 840 245" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Original green barracuda drawing from Captain Eddie’s journal"><image href="art/fish-drawing-page-34.jpg" width="1800" height="1200"/></svg>
+      <svg class="banner-art" viewBox="410 775 840 245" preserveAspectRatio="xMinYMid slice" role="img" aria-label="Original green barracuda drawing from Captain Eddie’s journal"><image href="art/fish-drawing-page-34.jpg" width="1800" height="1200"/></svg>
       <div class="banner-title">
         <p class="eyebrow">CAPTAIN EDDIE’S FISH TALES</p>
         <h1>The Seahawk.</h1>
